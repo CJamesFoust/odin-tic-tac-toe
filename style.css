@@ -1,0 +1,135 @@
+ :root {
+            --bg: #001c08;
+            --panel: #0f172a;
+            --glow1: #05ef25;
+            --glow2: #87ff7c;
+            --win: #2ca953;
+        }
+
+        * {
+            box-sizing: border-box
+        }
+
+        body {
+            margin: 0;
+            font-family: Inter, system-ui, -apple-system, Segoe UI, Roboto, Arial;
+            background: radial-gradient(1200px 600px at 20% -10%, rgba(167, 139, 250, .25), transparent), radial-gradient(1000px 500px at 120% 120%, rgba(34, 211, 238, .2), transparent), var(--bg);
+            color: #e5e7eb;
+        }
+
+        .wrap {
+            min-height: 100dvh;
+            display: grid;
+            place-items: center;
+        }
+
+        .hud {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            justify-content: space-between;
+            margin-bottom: 14px
+        }
+
+        .card {
+            width: min(94vw, 560px);
+            background: linear-gradient(180deg, rgba(255, 255, 255, .06), rgba(255, 255, 255, .02));
+            border: 1px solid rgba(255, 255, 255, .12);
+            border-radius: 20px;
+            padding: 22px;
+            box-shadow: 0 30px 80px rgba(0, 0, 0, .6), inset 0 0 0 1px rgba(255, 255, 255, .04);
+            backdrop-filter: blur(6px);
+        }
+
+
+        .title {
+            font-weight: 800;
+            letter-spacing: .5px
+        }
+
+        .pill {
+            border: 1px solid rgba(255, 255, 255, .2);
+            padding: 8px 12px;
+            border-radius: 999px;
+            background: rgba(255, 255, 255, .06)
+        }
+
+        .btn {
+            cursor: pointer;
+            background: transparent;
+            border: 1px solid rgba(255, 255, 255, .25);
+            color: #fff;
+            padding: 10px 14px;
+            border-radius: 12px;
+            font-weight: 700
+        }
+
+        .btn:hover {
+            box-shadow: 0 0 24px rgba(139 250 146 / 40%), 0 0 24px rgba(34 238 97 / 30%) inset
+        }
+
+
+        .board {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            aspect-ratio: 1/1;
+            width: 100%;
+            gap: 16px;
+        }
+
+        .cell {
+            display: grid;
+            place-items: center;
+            font-size: clamp(46px, 11vw, 86px);
+            font-weight: 900;
+            height: 160px;
+            color: #fff;
+            background: linear-gradient(180deg, rgba(255, 255, 255, .06), rgba(255, 255, 255, .02));
+            border: 1px solid rgba(255, 255, 255, .18);
+            border-radius: 18px;
+            cursor: pointer;
+            position: relative;
+            transition: transform .12s ease, box-shadow .15s ease;
+        }
+
+        .cell::after {
+            content: "";
+            position: absolute;
+            inset: -2px;
+            border-radius: inherit;
+            box-shadow: 0 0 24px var(--glow1), 0 0 24px var(--glow2);
+            opacity: 0;
+            transition: opacity .15s ease
+        }
+
+        .cell:hover {
+            transform: translateY(-2px)
+        }
+
+        .cell:hover::after {
+            opacity: .35
+        }
+
+        #board:has(.win) .cell:hover {
+            transform: initial;
+        }
+
+        #board:has(.win) .cell:hover::after {
+            opacity: 0;
+            cursor: initial;
+        }
+
+        .win {
+            color: var(--win);
+            text-shadow: 0 0 20px rgba(52, 211, 153, .6)
+        }
+
+
+        .footer {
+            display: flex;
+            justify-content: flex-end;
+            align-items: center;
+            margin-top: 12px;
+            color: #cbd5e1;
+            min-height: 21px;
+        }
